@@ -1,0 +1,27 @@
+node_modules/
+
+# Environment
+.env
+
+# Database
+data/
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+logs/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
