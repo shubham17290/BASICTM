@@ -9,7 +9,9 @@ const dbPath = path.resolve(
   __dirname,
   "..",
   "..",
-  process.env.DB_PATH || "./database/tasks.db"
+  // On Vercel the filesystem is read-only except /tmp.
+  process.env.DB_PATH ||
+  (process.env.VERCEL ? "/tmp/tasks.db" : "./database/tasks.db")
 );
 
 const schemaPath = path.resolve(__dirname, "..", "..", "database", "schema.sql");

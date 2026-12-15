@@ -22,9 +22,14 @@ app.get("/", (req, res) => {
 });
 app.use("/tasks", taskRoutes);
 
-// Server
+// Server. On Vercel the app is exported for serverless use (see
+// api/index.js) instead of listening on a port.
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`Server running at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
