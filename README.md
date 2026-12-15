@@ -1,6 +1,23 @@
+<div align="center">
+
 # Task Manager
 
+**A minimal, server-rendered CRUD app — Node.js · Express · EJS · SQLite**
+
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Express](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)](https://expressjs.com)
+[![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white)](https://www.sqlite.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+</div>
+
 A minimal Task Manager CRUD application built with Node.js, Express, EJS, and SQLite. It lets you create, view, edit, and delete tasks through simple server-rendered pages — no frontend framework, no JavaScript build step, and no REST API layer.
+
+## Screenshots
+
+| Light mode | Dark mode |
+|---|---|
+| ![Task listing in light mode](docs/screenshots/task-list-light.png) | ![Task listing in dark mode](docs/screenshots/task-list-dark.png) |
 
 ## Features
 
@@ -11,6 +28,7 @@ A minimal Task Manager CRUD application built with Node.js, Express, EJS, and SQ
 - Server-side validation: a title is required, whitespace-only titles are rejected, and descriptions remain optional
 - Sensible empty state when there are no tasks
 - Seed data: three sample tasks are inserted only when the `tasks` table is empty on startup
+- Light/dark theme toggle with saved preference (respects your OS setting on first visit)
 - Plain CSS with responsive layout, hover states, and visible keyboard focus
 
 ## Technology Stack
@@ -21,6 +39,18 @@ A minimal Task Manager CRUD application built with Node.js, Express, EJS, and SQ
 - SQLite via better-sqlite3
 - dotenv for environment configuration
 - Plain CSS (no CSS framework or frontend library)
+
+## Quick Start
+
+```bash
+git clone https://github.com/shubham17290/BASICTM.git
+cd BASICTM
+npm install
+cp .env.example .env   # on Windows: copy .env.example .env
+npm run dev
+```
+
+Then open http://localhost:3000 — you'll be redirected to the task listing at `/tasks`.
 
 ## Project Structure
 
@@ -47,11 +77,15 @@ task-manager/
 │   ├── schema.sql         # CREATE TABLE for tasks
 │   ├── seed.sql           # Initial sample tasks
 │   └── tasks.db           # SQLite database (created automatically at runtime)
+├── docs/
+│   └── screenshots/       # README screenshots (light + dark)
 ├── .env                   # Local environment configuration (gitignored)
 ├── .env.example           # Example environment configuration
 ├── .gitignore
+├── .gitattributes
 ├── package.json
 ├── package-lock.json
+├── LICENSE
 └── README.md
 ```
 
@@ -192,3 +226,11 @@ The **Delete** button posts to `/tasks/:id/delete` after a browser confirmation 
 - Unknown, non-numeric, and negative task IDs return `404`.
 - All user content is rendered with EJS's escaped `<%= %>` output, so HTML in a title or description is displayed as text.
 - All CRUD SQL lives in `backend/models/taskModel.js` and uses parameterized `?` placeholders. Startup schema/seed SQL is confined to `backend/config/db.js` and the files in `database/`.
+
+## Contributing
+
+Contributions are welcome! Please open an issue first to discuss what you'd like to change, then fork the repository, create a feature branch, and submit a pull request. Keep changes minimal and consistent with the existing MVC structure.
+
+## License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
